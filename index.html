@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Bagas 🤍</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:radial-gradient(circle at top,#1e1e2f,#0f0f18);
+    color:white;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(20px);
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+    width:340px;
+    opacity:0;
+    transform:translateY(20px);
+    transition:all 0.8s ease;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:20px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+.no{
+    background:#444;
+    color:white;
+    position:absolute;
+}
+
+.hidden{
+    display:none;
+}
+
+img{
+    width:230px;
+    border-radius:20px;
+    margin-top:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.6);
+    animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* floating hearts */
+.heart{
+    position:absolute;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh) scale(0.5); opacity:0;}
+    20%{opacity:1;}
+    100%{transform:translateY(-10vh) scale(1.2); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC SCREEN -->
+<div id="musicScreen" class="card show">
+    <h3>🎵 Now Playing</h3>
+    <h2>Bulan yang Baik</h2>
+    <p>by Sal Priadi</p>
+    <p><i>Your favorite song and artist 🤍</i></p>
+    <button onclick="startWebsite()">Play & Continue</button>
+</div>
+
+<!-- START -->
+<div id="start" class="card hidden">
+    <h2 id="typing"></h2>
+    <button onclick="showQuestion()">Continue 🤍</button>
+</div>
+
+<!-- QUESTION -->
+<div id="question" class="card hidden">
+    <h2>Will You Be My Valentine? 💖</h2>
+    <button class="yes" onclick="showLove()">YES 💍</button>
+    <button class="no" id="noBtn">NO 😈</button>
+</div>
+
+<!-- RESULT -->
+<div id="love" class="card hidden">
+    <h2>You just made me the happiest pretty gf 🥺🖤</h2>
+    <p>🎟 Free Hug 🤗</p>
+    <p>🎟 Free Kiss 😘</p>
+    <p>🎟 Free Homemade Food from your pretty gf 🍳</p>
+    <img src="meandyou.jpg" alt="Us">
+</div>
+
+<audio id="bgMusic" src="Loveme.mp3"></audio>
+
+<script>
+
+function startWebsite(){
+    document.getElementById("musicScreen").classList.add("hidden");
+    const start = document.getElementById("start");
+    start.classList.remove("hidden");
+    setTimeout(()=>start.classList.add("show"),100);
+    document.getElementById("bgMusic").play();
+    typeText("Hi Bagas... I made this just for you 🤍");
+}
+
+function showQuestion(){
+    document.getElementById("start").classList.add("hidden");
+    const q = document.getElementById("question");
+    q.classList.remove("hidden");
+    setTimeout(()=>q.classList.add("show"),100);
+}
+
+function showLove(){
+    document.getElementById("question").classList.add("hidden");
+    const l = document.getElementById("love");
+    l.classList.remove("hidden");
+    setTimeout(()=>l.classList.add("show"),100);
+}
+
+/* typing effect */
+function typeText(text){
+    let i=0;
+    const speed=60;
+    function typing(){
+        if(i<text.length){
+            document.getElementById("typing").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing,speed);
+        }
+    }
+    typing();
+}
+
+/* tombol NO lari */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",function(){
+    const x=Math.random()*(window.innerWidth-100);
+    const y=Math.random()*(window.innerHeight-50);
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+});
+
+/* floating hearts */
+setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),8000);
+},800);
+
+</script>
+
+</body>
+</html>
